@@ -1,0 +1,179 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@400;700&family=Noto+Sans+SC:wght@300;400&display=swap');
+
+body {
+    font-family: 'Dancing Script', cursive;
+    text-align: center;
+    margin: 0;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 50%, #fecf91 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background-image: 
+        radial-gradient(circle, rgba(255, 0, 150, 0.1) 2px, transparent 2px),
+        radial-gradient(circle, rgba(255, 255, 0, 0.1) 2px, transparent 2px);
+    background-size: 50px 50px, 80px 80px;
+    background-position: 0 0, 25px 25px;
+    animation: float 20s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(-50px, -50px); }
+}
+
+.container {
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 30px;
+    box-shadow: 0 10px 40px rgba(233, 30, 99, 0.3);
+    position: relative;
+    z-index: 1;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+    background: linear-gradient(45deg, #ff0066, #ff9900, #33ccff, #9933ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: rainbow 3s ease-in-out infinite;
+    font-weight: 700;
+}
+
+@keyframes rainbow {
+    0%, 100% { filter: hue-rotate(0deg); }
+    50% { filter: hue-rotate(180deg); }
+}
+
+.chinese {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 24px;
+    color: #ff1493;
+    margin: 10px 0 30px 0;
+    font-weight: 300;
+}
+
+.buttons {
+    margin: 30px 0;
+}
+
+button {
+    font-size: 24px;
+    padding: 15px 35px;
+    margin: 0 15px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(45deg, #ff0066, #ff3366);
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(255, 0, 102, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+button:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 0, 102, 0.5);
+}
+
+#yes-btn {
+    background: linear-gradient(45deg, #00ff88, #00cc66);
+    box-shadow: 0 5px 15px rgba(0, 255, 136, 0.4);
+}
+
+#yes-btn:hover {
+    box-shadow: 0 8px 20px rgba(0, 255, 136, 0.5);
+}
+
+.chinese-btn {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 16px;
+    display: block;
+    margin-top: 5px;
+}
+
+.popup {
+    display: none;
+    background: linear-gradient(135deg, #fff, #ffebf0);
+    border: 3px solid transparent;
+    background-clip: padding-box;
+    border-image: linear-gradient(45deg, #ff0066, #ff9900, #33ccff) 1;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    padding: 30px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 999;
+    font-family: 'Dancing Script', cursive;
+    font-size: 28px;
+    color: #ff1493;
+    text-align: center;
+}
+
+.popup p {
+    margin: 10px 0;
+}
+
+.popup .chinese {
+    font-size: 20px;
+    color: #ff69b4;
+}
+
+.popup.fade-in {
+    animation: fadeIn 0.5s ease, bounce 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.1); }
+}
